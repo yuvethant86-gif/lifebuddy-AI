@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#e8e2fa">
+    <title>LifeBuddy AI</title>
+    <link rel="icon" href="logo.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="splash-screen" id="splashScreen">
+    <img src="logo.png" alt="LifeBuddy">
+    <h1>LifeBuddy AI</h1>
+    <p>Every Question. Every Day.</p>
+</div>
+
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <img src="logo.png" alt="LifeBuddy">
+            <h2>LifeBuddy AI</h2>
+        </div>
+
+        <button class="primary-btn" id="newChat">
+            + New Chat
+        </button>
+
+        <nav class="desktop-nav">
+
+    <button data-page="home" class="nav-item active">
+        <i data-lucide="house"></i>
+        Home
+    </button>
+
+    <button data-page="chat" class="nav-item">
+        <i data-lucide="message-circle"></i>
+        Chats
+    </button>
+
+    <button data-page="tools" class="nav-item">
+        <i data-lucide="layout-grid"></i>
+        Tools
+    </button>
+
+    <button data-page="updates" class="nav-item">
+        <i data-lucide="sparkles"></i>
+        Future Updates
+    </button>
+
+    <button data-page="profile" class="nav-item">
+        <i data-lucide="user-round"></i>
+        Profile
+    </button>
+
+</nav>
+           
+
+        <div class="sidebar-history">
+            <h4>RECENT CHATS</h4>
+            <div id="chatHistory">
+                No conversations yet
+            </div>
+        </div>
+
+        <button id="themeToggle" class="theme-btn">
+            Change Appearance
+        </button>
+
+        <p class="version">LifeBuddy AI · V1</p>
+
+    </aside>
+
+    <main class="workspace">
+
+        <header class="topbar">
+            <div class="mobile-brand">
+                <img src="logo.png" alt="LifeBuddy">
+                <h2>LifeBuddy AI</h2>
+            </div>
+
+            <select id="language" aria-label="Language">
+                <option value="English">English</option>
+                <option value="Tamil">Tamil</option>
+                <option value="Tanglish">Tanglish</option>
+            </select>
+
+            <button id="profileButton" class="profile-btn"
+                    aria-label="Profile">
+                B
+            </button>
+        </header>
+
+        <!-- HOME PAGE -->
+
+        <section class="page active" id="homePage">
+
+            <div class="welcome-card">
+
+                <div class="welcome-content">
+
+                    <p id="currentDate">Welcome to LifeBuddy</p>
+
+                    <h1 id="greeting">Hello, Buddy.</h1>
+
+                    <p>
+                        Your everyday AI assistant.
+                        Learn, explore and discover.
+                    </p>
+
+                    <div class="welcome-actions">
+
+                        <button class="primary-btn"
+                                data-action="new-chat">
+                            + New Chat
+                        </button>
+
+                        <button class="glass-btn"
+                                data-page="tools">
+                            Explore AI
+                        </button>
+
+                    </div>
+                </div>
+
+                <img class="welcome-mascot"
+                     src="logo.png"
+                     alt="LifeBuddy mascot">
+
+            </div>
+
+            <div class="feature-grid">
+
+                <button class="feature-card lavender"
+                        data-prompt="Help me with an everyday question.">
+                    <span class="feature-icon">✦</span>
+                    <h3>Chat with AI</h3>
+                    <p>Ask anything</p>
+                </button>
+
+                <button class="feature-card peach"
+                        data-prompt="Help me understand a study topic.">
+                    <span class="feature-icon">▤</span>
+                    <h3>Study Helper</h3>
+                    <p>Learn and understand</p>
+                </button>
+
+                <button class="feature-card blue"
+                        data-prompt="Help me with programming.">
+                    <span class="feature-icon">&lt;/&gt;</span>
+                    <h3>Code Assistant</h3>
+                    <p>Write and explain code</p>
+                </button>
+
+                <button class="feature-card mint"
+                        data-prompt="Help me translate a sentence.">
+                    <span class="feature-icon">文</span>
+                    <h3>Translate</h3>
+                    <p>Explore languages</p>
+                </button>
+
+            </div>
+
+            <div class="glass-card">
+
+                <div class="section-heading">
+                    <h2>Recent Chats</h2>
+                    <button data-page="chat">View All</button>
+                </div>
+
+                <div id="recentChats" class="empty-state">
+                    Your conversations will appear here.
+                </div>
+
+            </div>
+
+            <div class="glass-card">
+
+                <h2>Quick Tools</h2>
+
+                <div class="quick-tools">
+
+                    <button data-prompt="Summarize this text: ">
+                        <span>▤</span>
+                        Summarize
+                    </button>
+
+                    <button data-prompt="Help me study: ">
+                        <span>◇</span>
+                        Study
+                    </button>
+
+                    <button data-prompt="Explain this code: ">
+                        <span>&lt;/&gt;</span>
+                        Code
+                    </button>
+
+                    <button data-prompt="Help me brainstorm ideas.">
+                        <span>✧</span>
+                        Ideas
+                    </button>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CHAT PAGE -->
+
+        <section class="page" id="chatPage">
+
+            <div class="chat-header">
+                <img src="logo.png" alt="LifeBuddy">
+                <h2>LifeBuddy AI</h2>
+                <p>Development Preview</p>
+            </div>
+
+            <div id="chatMessages" class="chat-messages"
+                 aria-live="polite"></div>
+
+            <div class="chat-composer">
+
+                <textarea id="userInput"
+                    placeholder="Ask anything..."
+                    rows="2"></textarea>
+
+                <div class="composer-actions">
+
+                    <button disabled title="Coming soon">
+                        +
+                    </button>
+
+                    <button disabled title="Voice coming soon">
+                        Voice
+                    </button>
+
+                    <button id="sendButton"
+                            aria-label="Send message">
+                        ↑
+                    </button>
+
+                </div>
+            </div>
+
+            <p class="disclaimer">
+                AI is not connected yet. This is a UI prototype.
+            </p>
+
+        </section>
+
+        <!-- TOOLS PAGE -->
+
+        <section class="page" id="toolsPage">
+
+            <h1>Explore Tools</h1>
+
+            <div class="feature-grid">
+
+                <button class="feature-card lavender"
+                        data-prompt="Help me write something.">
+                    <h3>Writing Assistant</h3>
+                    <p>Draft and improve text</p>
+                </button>
+
+                <button class="feature-card peach"
+                        data-prompt="Summarize this text: ">
+                    <h3>Summarize</h3>
+                    <p>Understand key points</p>
+                </button>
+
+                <button class="feature-card blue"
+                        data-prompt="Explain a programming concept.">
+                    <h3>Code Helper</h3>
+                    <p>Learn programming</p>
+                </button>
+
+                <button class="feature-card mint"
+                        data-prompt="Translate this sentence: ">
+                    <h3>Language Assistant</h3>
+                    <p>English, Tamil and Tanglish</p>
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- FUTURE UPDATES -->
+
+        <section class="page" id="updatesPage">
+
+            <h1>Future Updates</h1>
+
+            <div class="glass-card">
+                <h3>Voice Assistant</h3>
+                <p>Coming Soon</p>
+            </div>
+
+            <div class="glass-card">
+                <h3>Snap &amp; Learn</h3>
+                <p>Coming Soon</p>
+            </div>
+
+            <div class="glass-card">
+                <h3>Interactive Learning</h3>
+                <p>Coming Soon</p>
+            </div>
+
+            <div class="glass-card">
+                <h3>Child &amp; Teen Mode</h3>
+                <p>Coming Soon — subject to safety and privacy requirements.</p>
+            </div>
+
+            <div class="glass-card">
+                <h3>Parental Controls</h3>
+                <p>Planned for a future release.</p>
+            </div>
+
+        </section>
+
+        <!-- PROFILE PAGE -->
+
+        <section class="page" id="profilePage">
+
+            <div class="glass-card profile-card">
+
+                <img src="logo.png" alt="LifeBuddy">
+
+                <h2>Your Profile</h2>
+
+                <label for="displayName">Display name</label>
+
+                <input id="displayName"
+                       maxlength="30"
+                       placeholder="Enter your name">
+
+                <button id="saveProfile" class="primary-btn">
+                    Save Profile
+                </button>
+
+            </div>
+
+            <div class="glass-card">
+
+                <h2>Appearance</h2>
+
+                <button id="lightMode" class="glass-btn">
+                    Light Mode
+                </button>
+
+                <button id="darkMode" class="glass-btn">
+                    Dark Mode
+                </button>
+
+            </div>
+
+            <div class="glass-card">
+                <h2>About LifeBuddy</h2>
+                <p>Version 1.0 · Development Preview</p>
+                <p>Public V1 access is planned for adults only.
+                   Child and teen modes are not available.</p>
+                <button data-page="updates">
+                    Future Updates
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- MOBILE NAVIGATION -->
+
+    <nav class="bottom-nav">
+
+        <button data-page="home" class="active">
+            <span>⌂</span>
+            Home
+        </button>
+
+        <button data-page="chat">
+            <span>▢</span>
+            Chats
+        </button>
+
+        <button class="nav-add"
+                data-action="new-chat"
+                aria-label="New chat">
+            +
+        </button>
+
+        <button data-page="tools">
+            <span>⊞</span>
+            Tools
+        </button>
+
+        <button data-page="profile">
+            <span>◎</span>
+            Profile
+        </button>
+
+    </nav>
+
+</div>
+
+<script src="script.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<script>
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+</script>
+
+</body>
+</html>
